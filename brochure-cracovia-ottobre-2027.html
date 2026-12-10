@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cracovia d'Autunno — Brochure di Viaggio (3 Giorni da BGY)</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --primary: #7c2d12;
+      --primary-light: #fef3c7;
+      --accent: #b45309;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e0d8;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #7c2d12 0%, #b45309 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(124, 45, 18, 0.18);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    header.hero h1 {
+      font-size: 1.65rem;
+      line-height: 1.22;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    header.hero p {
+      font-size: 0.96rem;
+      opacity: 0.95;
+    }
+
+    .meta-note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    nav.quick-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+
+    nav.quick-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav.quick-nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #f9f5ef;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .info-box {
+      background: #f9f5ef;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .hotel-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #fcfaf7;
+    }
+
+    .hotel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stars {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .tip {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: #78350f;
+      background: #fef3c7;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .timeline {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .timeline li {
+      position: relative;
+      padding-left: 16px;
+      padding-bottom: 16px;
+      border-left: 2px solid #e5d5c5;
+    }
+
+    .timeline li:last-child {
+      padding-bottom: 4px;
+      border-left-color: transparent;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .time-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #f9f5ef;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .alt-note {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .daily-spend {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: #f3f4f6;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .total-row td {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 12px 8px 28px;
+    }
+
+    @media (max-width: 420px) {
+      header.hero h1 {
+        font-size: 1.42rem;
+      }
+      section.card {
+        padding: 16px 14px;
+      }
+      th, td {
+        padding: 8px 6px;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">Da Bergamo BGY</span>
+        <span class="badge">Ottobre 2027</span>
+        <span class="badge">3 Giorni / 2 Notti</span>
+        <span class="badge">Hotel 4★ Centrale</span>
+      </div>
+      <h1>Cracovia d'Autunno: 3 Giorni Pieni tra Storia, Sapori e Meraviglie Sotterranee</h1>
+      <p>Itinerario ottimizzato con partenza all'alba da Bergamo (BGY) e rientro con l'ultimo volo serale, soggiorno in hotel 4 stelle centrale e cene nei migliori ristoranti tipici polacchi.</p>
+    </header>
+
+    <div class="meta-note">
+      <strong>Parametri assunti:</strong> 2 adulti, partenza da Bergamo Orio al Serio (BGY) a fine ottobre 2027 (es. venerdì 22 – domenica 24 ottobre 2027). Tasso di riferimento: <strong>1 € ≈ 4,40 PLN</strong>.
+    </div>
+
+    <nav class="quick-nav" aria-label="Navigazione rapida">
+      <a href="#panoramica">Panoramica</a>
+      <a href="#voli-hotel">Voli &amp; Hotel 4★</a>
+      <a href="#giorno1">Giorno 1</a>
+      <a href="#giorno2">Giorno 2</a>
+      <a href="#giorno3">Giorno 3</a>
+      <a href="#budget">Budget</a>
+    </nav>
+
+    <section id="panoramica" class="card">
+      <h2>Panoramica dell'Itinerario</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Giorno</th>
+              <th>Zona Principale</th>
+              <th>Focus dell'Itinerario</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>Città Vecchia (Stare Miasto)</td>
+              <td>Decollo all'alba da BGY, Piazza del Mercato, Rynek Underground e cena tipica</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>Collina del Wawel &amp; Kazimierz</td>
+              <td>Castello Reale, quartiere ebraico, Fabbrica di Schindler e cena con <em>nalewki</em></td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td>Wieliczka &amp; Rientro Serale</td>
+              <td>Miniere di Sale sotterranee, pomeriggio libero e ultimo volo per BGY</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="voli-hotel" class="card">
+      <h2>Voli Ottimizzati e Hotel 4 Stelle</h2>
+      <div class="info-box">
+        <strong>Volo Diretto Bergamo (BGY) – Cracovia (KRK)</strong><br>
+        Sfruttando il primo volo del mattino (fascia <strong>05:55 – 08:30</strong>, durata 1h 45m) e l'ultimo volo serale di rientro (fascia <strong>21:15 – 22:45</strong>), si ottengono tre giornate quasi intere a destinazione. Dall'aeroporto di Cracovia-Balice al centro città il treno diretto <strong>SKA1</strong> impiega 17–20 minuti fino alla stazione centrale <em>Kraków Główny</em>.
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-header">
+          <h3>Santi Hotel</h3>
+          <span class="stars">Hotel 4 Stelle</span>
+        </div>
+        <p>Boutique hotel ospitato in una dimora storica con affreschi settecenteschi e ottocenteschi a soli 300 metri dalla Piazza del Mercato (<em>Rynek Główny</em>) e 500 metri dal Castello del Wawel. Ideale per muoversi esclusivamente a piedi.</p>
+        <span class="tip"><strong>Consiglio pratico:</strong> richiedere una camera affacciata sul cortile interno per evitare il passaggio dei tram su ul. Dominikańska.</span>
+      </div>
+
+      <div class="hotel-card">
+        <div class="hotel-header">
+          <h3>Metropolitan Boutique Hotel</h3>
+          <span class="stars">Hotel 4 Stelle</span>
+        </div>
+        <p>Struttura elegante ricavata in palazzi ottocenteschi ristrutturati in una via silenziosa (ul. Berka Joselewicza 19), esattamente a metà strada (10 minuti a piedi) tra la Piazza del Mercato e il cuore di Kazimierz. Camere insonorizzate e musica dal vivo al pianoforte nel weekend.</p>
+      </div>
+    </section>
+
+    <section id="giorno1" class="card">
+      <h2>Giorno 1: Arrivo all'Alba e Stare Miasto</h2>
+      <ul class="timeline">
+        <li>
+          <span class="time-tag">06:00 – 09:30</span>
+          <span class="item-title">Decollo all'alba da BGY e arrivo in hotel</span>
+          Primo volo mattutino da Bergamo Orio al Serio per Cracovia, treno rapido SKA1 fino a <em>Kraków Główny</em> e deposito bagagli gratuito in hotel (check-in dalle 14:00/15:00).
+        </li>
+        <li>
+          <span class="time-tag">10:00 – 12:30</span>
+          <span class="item-title">Rynek Główny e Basilica di Santa Maria</span>
+          Passeggiata mattutina nella più grande piazza medievale d'Europa attraverso le arcate rinascimentali del Mercato dei Tessuti (<strong>Sukiennice</strong>) e ingresso nella <strong>Basilica di Santa Maria</strong> per ammirare l'altare ligneo di Veit Stoss e ascoltare lo squillo di tromba (<em>Hejnał</em>).
+        </li>
+        <li>
+          <span class="time-tag">12:45 – 14:15</span>
+          <span class="item-title">Pranzo tipico nel centro storico</span>
+          Sosta da <strong>Przystanek Pierogarnia</strong> (ul. Szewska 25) per gustare i <em>pierogi</em> artigianali ripieni di patate e formaggio <em>ruskie</em> o carne, accompagnati da zuppa <em>barszcz</em>.
+          <span class="alt-note"><strong>Alternativa:</strong> <em>Pierogarnia Krakowiacy</em> accanto (ul. Szewska 23) per un ambiente rustico in stile baita con servizio al tavolo.</span>
+        </li>
+        <li>
+          <span class="time-tag">14:30 – 17:30</span>
+          <span class="item-title">Rynek Underground e Porta di San Floriano</span>
+          Visita al percorso archeologico sotterraneo <strong>Rynek Underground</strong> sotto la piazza (prenotazione consigliata) e passeggiata lungo la Via Reale fino alla Porta di San Floriano e al Barbacane.
+          <span class="alt-note"><strong>Piano B culturale:</strong> Museo dei Principi Czartoryski (custodisce la <em>Dama con l'ermellino</em> di Leonardo da Vinci, chiuso il lunedì).</span>
+        </li>
+        <li>
+          <span class="time-tag">17:30 – 19:30</span>
+          <span class="item-title">Check-in e passeggiata nel Parco Planty</span>
+          Ritiro della camera in hotel, relax e giro al tramonto lungo l'anello verde del <strong>Parco Planty</strong> avvolto dai colori autunnali.
+        </li>
+        <li>
+          <span class="time-tag">20:00 – 22:30</span>
+          <span class="item-title">Cena tipica polacca in Stare Miasto</span>
+          Tavolo prenotato da <strong>Czarna Kaczka / Black Duck</strong> (ul. Poselska 22), elegante ristorante in un palazzo del Seicento celebre per l'anatra arrosto alla polacca con mele e mirtilli, il <em>bigos</em> nella pagnotta di segale e i vini locali.
+          <span class="alt-note"><strong>Alternativa vivace:</strong> <em>Morskie Oko</em> (plac Szczepański 8), ambientato come una baita dei Monti Tatra con camino acceso, taglieri montanari e musica folk dal vivo nel weekend.</span>
+        </li>
+      </ul>
+      <div class="daily-spend">
+        <span>Spesa giornaliera stimata (pasti, trasporti e ingressi):</span>
+        <span>180 – 310 PLN / pers. (≈ 41 – 70 €)</span>
+      </div>
+    </section>
+
+    <section id="giorno2" class="card">
+      <h2>Giorno 2: Collina del Wawel e Kazimierz</h2>
+      <ul class="timeline">
+        <li>
+          <span class="time-tag">09:00 – 12:30</span>
+          <span class="item-title">Castello Reale e Cattedrale del Wawel</span>
+          Salita a piedi lungo <em>ul. Grodzka</em> fino alla <strong>Collina del Wawel</strong>, simbolo della monarchia polacca affacciato sulla Vistola.
+          <span class="alt-note"><strong>Consiglio pratico:</strong> prenotare online con 2–3 settimane di anticipo i biglietti a fascia oraria per gli Appartamenti Reali e la Cattedrale.</span>
+        </li>
+        <li>
+          <span class="time-tag">13:00 – 14:30</span>
+          <span class="item-title">Pranzo informale a Plac Nowy</span>
+          Trasferimento a piedi nel quartiere ebraico di <strong>Kazimierz</strong> per assaggiare nella rotonda di <strong>Plac Nowy</strong> la vera <em>zapiekanka</em> (mezza baguette croccante gratinata con funghi e formaggio).
+          <span class="alt-note"><strong>Alternativa al coperto:</strong> <em>Kuchnia u Doroty</em> (ul. Augustiańska 4) per piatti casalinghi caldi come le frittelle di patate con gulasch.</span>
+        </li>
+        <li>
+          <span class="time-tag">15:00 – 18:30</span>
+          <span class="item-title">Sinagoghe di Kazimierz e Fabbrica di Schindler</span>
+          Passeggiata tra i vicoli bohémien di Kazimierz (ul. Szeroka e ul. Józefa), attraversando poi la passerella pedonale Bernatka fino al quartiere Podgórze per visitare il museo storico della <strong>Fabbrica di Oskar Schindler</strong> (prenotazione obbligatoria con largo anticipo).
+        </li>
+        <li>
+          <span class="time-tag">20:00 – 22:30</span>
+          <span class="item-title">Cena tradizionale a Kazimierz</span>
+          Cena da <strong>Starka | Restaurant &amp; Vodkas</strong> (ul. Józefa 14), intimo locale a lume di candela noto per la cucina polacca raffinata (guance di manzo brasate, <em>pierogi</em> fatti a mano e <em>maczanka</em> alla krakoviana) accompagnata dalle <em>nalewki</em>, vodka artigianali infuse alla frutta e alle erbe.
+          <span class="alt-note"><strong>Alternativa classica:</strong> <em>Restauracja Polska</em> (ul. Miodowa 12) per <em>żurek</em> nella pagnotta e <em>kotlet schabowy</em>.</span>
+        </li>
+      </ul>
+      <div class="daily-spend">
+        <span>Spesa giornaliera stimata (pasti, trasporti e ingressi):</span>
+        <span>220 – 360 PLN / pers. (≈ 50 – 82 €)</span>
+      </div>
+    </section>
+
+    <section id="giorno3" class="card">
+      <h2>Giorno 3: Wieliczka e Ultimo Volo</h2>
+      <ul class="timeline">
+        <li>
+          <span class="time-tag">08:30 – 13:00</span>
+          <span class="item-title">Escursione alle Miniere di Sale di Wieliczka</span>
+          Check-out in mattinata (lasciando i bagagli al deposito gratuito dell'hotel) e treno regionale da <em>Kraków Główny</em> (circa 25 minuti) per <strong>Wieliczka</strong>. Tour guidato in italiano a 135 metri di profondità tra laghi salini e la straordinaria <strong>Cappella di Santa Kinga</strong> scolpita nel salgemma.
+          <span class="alt-note"><strong>Nota pratica:</strong> sottoterra ci sono 14–16 °C tutto l'anno e oltre 800 gradini in discesa (risalita in ascensore); prenotare il turno in italiano con largo anticipo.</span>
+        </li>
+        <li>
+          <span class="time-tag">13:30 – 15:30</span>
+          <span class="item-title">Rientro a Cracovia e pranzo tipico</span>
+          Ritorno in centro e pranzo rilassato a base di zuppa acida di segale <em>żurek</em> e secondi tradizionali, con sosta al mercato storico <strong>Stary Kleparz</strong> per acquistare formaggi affumicati <em>oscypek</em>, miele o dolci tipici.
+        </li>
+        <li>
+          <span class="time-tag">15:30 – 18:30</span>
+          <span class="item-title">Pomeriggio extra grazie al volo serale</span>
+          Tempo libero per gli ultimi acquisti sotto i portici del <strong>Sukiennice</strong> (gioielli in ambra baltica e artigianato in legno) o per una cioccolata calda nei caffè storici di <em>ul. Floriańska</em>.
+        </li>
+        <li>
+          <span class="time-tag">18:45 – 23:30</span>
+          <span class="item-title">Trasferimento in aeroporto e ultimo volo per BGY</span>
+          Ritiro dei bagagli in hotel, treno diretto SKA1 per l'aeroporto di Cracovia-Balice (almeno 2 ore prima del decollo) e imbarco sull'ultimo volo serale per <strong>Bergamo BGY</strong> (arrivo intorno alle 23:00–00:30).
+        </li>
+      </ul>
+      <div class="daily-spend">
+        <span>Spesa giornaliera stimata (pasti, treni e miniera):</span>
+        <span>250 – 380 PLN / pers. (≈ 57 – 86 €)</span>
+      </div>
+    </section>
+
+    <section id="budget" class="card">
+      <h2>Indicazione del Budget Necessario</h2>
+      <div class="info-box">
+        <strong>Clima e Valuta a Ottobre:</strong> le temperature medie oscillano tra <strong>6 °C e 14 °C</strong>, con aria frizzante e possibili piogge leggere: consigliato vestirsi a strati con giacca antivento e scarpe impermeabili. La valuta è lo <strong>Złoty polacco (PLN)</strong>, ma le carte contactless sono accettate ovunque.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Voce di Spesa (1 Persona)</th>
+              <th>Stima Budget</th>
+              <th>Dettagli Inclusi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Volo A/R BGY – KRK</strong></td>
+              <td>70 – 160 €</td>
+              <td>Primo volo mattutino + ultimo volo serale (varia per bagaglio)</td>
+            </tr>
+            <tr>
+              <td><strong>Hotel 4★ Centrale (2 notti)</strong></td>
+              <td>80 – 140 €</td>
+              <td>Quota a persona in camera doppia con colazione</td>
+            </tr>
+            <tr>
+              <td><strong>Cene Tipiche e Pranzi (3 gg)</strong></td>
+              <td>100 – 160 €</td>
+              <td>2 cene complete in ristoranti tipici + 3 pranzi/caffè</td>
+            </tr>
+            <tr>
+              <td><strong>Ingressi e Visite Guidate</strong></td>
+              <td>55 – 85 €</td>
+              <td>Wawel, Fabbrica di Schindler, Rynek Underground e Wieliczka</td>
+            </tr>
+            <tr>
+              <td><strong>Trasporti Locali e Treni</strong></td>
+              <td>18 – 28 €</td>
+              <td>Treni aeroportuali KRK, treno A/R Wieliczka e tram urbani</td>
+            </tr>
+            <tr class="total-row">
+              <td>TOTALE STIMATO A PERSONA</td>
+              <td>323 – 573 €</td>
+              <td>Base 2 persone in camera doppia; extra personali e parcheggio BGY esclusi</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Proposta di viaggio Cracovia — Ottobre 2027 • Ottimizzata per la lettura su smartphone
+    </footer>
+  </div>
+</body>
+</html>
